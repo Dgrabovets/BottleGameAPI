@@ -27,7 +27,7 @@ The companion admin dashboard lives in [BottleGameAdministrationPanel](https://g
 - **Game rounds.** Rounds are resolved from tunable game parameters (win chances, multipliers, boosts) that admins edit at runtime.
 - **Balances and transactions.** Deposits and withdrawals with statuses, an application-level balance and a lower threshold for payouts.
 - **Payment provider integration.** A YooKassa client creates payments and SBP payouts, and its notifications are handled safely: each one is re-checked against the YooKassa API, repeated deliveries never credit or refund twice, and concurrent deliveries are blocked by optimistic concurrency. The client is covered by tests against a fake HTTP handler.
-- **Paged lists and UTC dates.** The player and transaction lists take `page` and `pageSize` (at most 200) and return the size of the whole list in the `X-Total-Count` header, banned players are left out on the server. Dates are stored and returned in UTC with a `Z`.
+- **Paged lists and UTC dates.** The player and transaction lists take `page` and `pageSize` (at most 200) and return the size of the whole list in the `X-Total-Count` header. Banned players are left out on the server. Dates are stored and returned in UTC with a `Z`.
 - **Demo mode.** By default deposits and withdrawals complete instantly with a virtual balance, so the whole product can be tried without any payment account.
 - **Referral programme.** Inviters earn a bonus on the deposits of the players they invited, unless they are banned.
 - **Moderation.** Bans with history, player search and editing. A moderator can read players and transactions, approve or reject withdrawals and ban or unban players. Statistics, game settings, the application balance and the staff list are for administrators only.
@@ -56,7 +56,7 @@ Every endpoint is described in the interactive API reference (see [Getting start
 | Group | Base path | Access | What it does |
 |---|---|---|---|
 | Authorization | `/api/auth` | Anonymous login for staff and players, admin only for registration | Staff login, staff registration, player login from Telegram `initData` |
-| Players | `/api/Player` | Admin or moderator to list, read, ban and unban; admin for edit and statistics; a player for its own profile | Search and list players, ban and unban, profile edit, top 100, statistics |
+| Players | `/api/Player` | Admin or moderator to list, read, ban and unban; admin for edit and statistics; a player for their own profile | Search and list players, ban and unban, profile edit, top 100, statistics |
 | Balance | `/api/Balance` | Admin or moderator for the transaction lists and for approving or rejecting; admin or player for the balance and new transactions | Balance, create a deposit or a withdrawal, transaction lists, approve or reject a withdrawal |
 | Game rounds | `/api/GameRound` | Player or admin to finish a round; admin for the rest | Finish a round, played rounds of a player, profit |
 | Game parameters | `/api/GameParams` | Admin to change; player or admin to read | Win chances, multipliers, payment and payout methods, currencies |
@@ -130,7 +130,7 @@ Secrets are never stored in the repository. `appsettings.json` contains `ENV_` p
 | `ApiDocs__Enabled` | `true` serves the OpenAPI document and the Scalar API reference outside Development |
 | `CORS__AllowedOrigins__0`, `__1`, ... | Allowed browser origins |
 
-The deploy workflow builds `appsettings.Production.json` from GitHub Actions secrets and variables. Environment-specific values never live in the repository: `API_ALLOWED_ORIGINS` (comma-separated CORS origins), `TELEGRAM_APP_NAME`, `API_CERT_PATH` / `API_CERT_KEY_PATH` / `API_LISTEN_URL` (TLS, optional), `DEPLOY_PATH` and `DEPLOY_SCRIPT` (server side), plus (`YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `YOOKASSA_PAYOUT_AGENT_ID`, `YOOKASSA_PAYOUT_SECRET_KEY`, `YOOKASSA_RETURN_URL`) and the repository variable `PROCESSING_MODE` (defaults to `Simulated`).
+The deploy workflow builds `appsettings.Production.json` from GitHub Actions secrets and variables. Environment-specific values never live in the repository: `API_ALLOWED_ORIGINS` (comma-separated CORS origins), `TELEGRAM_APP_NAME`, `API_CERT_PATH` / `API_CERT_KEY_PATH` / `API_LISTEN_URL` (TLS, optional), `DEPLOY_PATH` and `DEPLOY_SCRIPT` (server side), plus the YooKassa secrets (`YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `YOOKASSA_PAYOUT_AGENT_ID`, `YOOKASSA_PAYOUT_SECRET_KEY`, `YOOKASSA_RETURN_URL`) and the repository variable `PROCESSING_MODE` (defaults to `Simulated`).
 
 ### YooKassa
 
