@@ -38,8 +38,6 @@ The companion admin dashboard lives in [BottleGameAdministrationPanel](https://g
 
 <img src="docs/diagrams/system-dark.png" alt="System overview: the Telegram mini-app and the admin panel call the API, and YooKassa sends payment notifications to it; the solution is split into API, Application, Domain and Infrastructure, and the API also uses Infrastructure for the database context and dependency injection; Infrastructure talks to PostgreSQL and the YooKassa API" width="100%">
 
-The diagrams are SVG files in `docs/diagrams` (`system.svg`, `payment-notifications.svg`, `quality-pipeline.svg`), and the PNG pictures are rendered from them.
-
 | Project | Responsibility |
 |---|---|
 | `BottleGame.API` | HTTP surface: controllers, authentication and authorization, rate limiting, error handling |
